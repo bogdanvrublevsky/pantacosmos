@@ -1,0 +1,60 @@
+# Этот файл берёт содержимое каталога /lib (html и md файлы) и собирает из них index.md
+# Сохраняя структуру каталогов, делает список всех страниц в формате
+# - [Название](ссылка)
+# Название берётся из <title> (html) или первого заголовка "# " (md), иначе — из имени файла.
+# Порядок элементов в каталоге можно задать файлом .order (см. sorted_entries).
+# Файл index.md используется index.html для формирования навигации в сайдбаре.
+
+import re
+from html import unescape
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).parent
+LIB = ROOT / "lib"
+OUTPUT = ROOT / "index.md"
+EXTENSIONS = {".md", ".html"}
+ORDER_FILE = ".order"
+
+
+def get_title(path: Path) -> str:
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    if path.suffix == ".html":
+        match = re.search(r"<title>(.*?)</title>", text, re.IGNORECASE | re.DOTALL)
+        if match:
+            return unescape(match.group(1)).strip()
+    else:
+        match = re.search(r"^#\s+(.+)$", text, re.MULTILINE)
+        if match:
+            return match.group(1).strip()
+    return path.stem.replace("_", " ").replace("-", " ")
+
+
+def sorted_entries(directory: Path) -> list[Path]:
+    # Порядок задаётся необязательным файлом .order в каталоге: по одному имени файла/папки на строку.
+    # Не перечисленные в нём элементы идут следом: сначала папки, потом файлы, по алфавиту.
+    order_file = directory / ORDER_FILE
+    order = order_file.read_text(encoding="utf-8").split("\n") if order_file.exists() else []
+    rank = {name.strip(): i for i, name in enumerate(order) if name.strip()}
+    return sorted(directory.iterdir(),
+                  key=lambda p: (rank.get(p.name, len(rank)), p.is_file(), p.name.lower()))
+
+
+def build(directory: Path, depth: int = 0) -> list[str]:
+    lines = []
+    indent = "  " * depth
+    for entry in sorted_entries(directory):
+        if entry.is_dir():
+            children = build(entry, depth + 1)
+            if children:
+                lines.append(f"{indent}- {entry.name}")
+                lines.extend(children)
+        elif entry.suffix.lower() in EXTENSIONS:
+            link = quote(entry.relative_to(ROOT).as_posix())
+            lines.append(f"{indent}- [{get_title(entry)}]({link})")
+    return lines
+
+
+if __name__ == "__main__":
+    OUTPUT.write_text("\n".join(build(LIB)) + "\n", encoding="utf-8")
+    print(f"index.md: {OUTPUT}")

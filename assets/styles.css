@@ -1,0 +1,708 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --void: #001;
+    --panel: #111;
+    --ink: #eed;
+    --ink-dim: #998;
+    --ink-faint: #665;
+    --line: #223;
+
+    --panel-2: #151a25;
+    --line-soft: #1c2130;
+    --star: #e8a355;
+    --star-soft: #5a3f22;
+    --ice: #7fb8cc;
+    --ice-soft: #1c3038;
+    --ok: #7fb583;
+    --warn: #e0925a;
+
+    --color-text: var(--ink);
+    --color-background-main: var(--void);
+
+    --font-main: 'Public Sans', -apple-system, 'Segoe UI', sans-serif;
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-text: 'Literata', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --paper: #efe5cf;
+
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --border: 2px solid var(--line);
+    --radius: 3px;
+
+    --gap-small: 12px;
+    --gap-medium: 24px;
+    --gap-large: 64px;
+    --gap-largest: 96px;
+
+    --font-size-base: 16px;
+    --font-size-small: .8rem;
+    --font-size-big: 1.3rem;
+    --font-size-biger: 1.6rem;
+    --font-size-biggest: 2.4rem;
+}
+
+/* место под скроллбар зарезервировано, чтобы его появление не сдвигало страницу */
+html {
+    scrollbar-gutter: stable;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+body {
+    background: var(--void);
+    color: var(--ink);
+    font-family: var(--font-main);
+
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 100vh;
+    font-size: var(--font-size-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 800px) {
+    body {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- content: лист бумаги на тёмном столе ---------- */
+.content {
+    /* Бумажная палитра переопределяет те же токены, что и тёмная тема,
+       поэтому панели, таблицы и SVG-схемы на странице перекрашиваются сами */
+    --panel: #e8dcc1;
+    --panel-2: #e0d2b2;
+    --ink: #2a2118;
+    --ink-dim: #5b4b3a;
+    --ink-faint: #8a7760;
+    --line: #c9b590;
+    --line-soft: #ddcca9;
+    --star: #9b3f22;
+    --star-soft: #e5c7aa;
+    --ice: #2d4d6a;
+    --ice-soft: #d5d8cd;
+    --ok: #4f6b34;
+    --warn: #a5501c;
+    --shadow: 0 1px 2px rgba(60, 40, 20, .15);
+
+    width: calc(100% - 2 * var(--gap-medium));
+    max-width: 860px;
+    margin: var(--gap-medium) auto var(--gap-large);
+    padding: var(--gap-large) 72px var(--gap-largest);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 17px;
+    line-height: 1.7;
+    background: var(--paper);
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 20px 50px rgba(0, 0, 0, .6);
+}
+
+/* Свитки: более старый и тёплый пергамент */
+.content[data-kind="scroll"] {
+    --paper: #eadcb6;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.content[data-kind="scroll"] .eyebrow {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 17px;
+    letter-spacing: .02em;
+    text-transform: none;
+    color: var(--ink-dim);
+}
+
+/* буквица в начале каждой главы */
+.content[data-kind="scroll"] h3 + p::first-letter {
+    float: left;
+    font-size: 3.4em;
+    line-height: .85;
+    font-weight: 700;
+    margin: .06em .08em 0 0;
+    color: var(--star);
+}
+
+.content h1 {
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    line-height: 1.1;
+    margin-bottom: .35em;
+}
+
+.content h2 {
+    font-size: 1.5em;
+    margin-top: 1.6em;
+    margin-bottom: .3em;
+}
+
+.content h3 {
+    font-size: 1.2em;
+    margin-top: 1.4em;
+    margin-bottom: .2em;
+}
+
+.content h2 + h3 {
+    margin-top: .4em;
+}
+
+.content a {
+    color: var(--ice);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.content a:hover {
+    color: var(--star);
+}
+
+.content ul,
+.content ol {
+    padding-left: var(--gap-medium);
+    margin-block-end: .6em;
+}
+
+.content li {
+    margin-bottom: .3em;
+}
+
+.content li::marker {
+    color: var(--ink-faint);
+}
+
+.content blockquote {
+    border-left: 3px solid var(--star);
+    padding-left: var(--gap-small);
+    color: var(--ink-dim);
+}
+
+/* разделитель — типографская виньетка вместо линии */
+.content hr {
+    border: none;
+    height: auto;
+    overflow: visible;
+    margin: 1.2em 0 1.6em;
+    text-align: center;
+    color: var(--ink-faint);
+}
+
+.content hr::after {
+    content: "✦  ✦  ✦";
+    white-space: pre;
+    letter-spacing: .4em;
+}
+
+.content pre {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--gap-small) 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.content code {
+    font-family: var(--font-mono);
+}
+
+@media (max-width: 800px) {
+    .content {
+        width: 100%;
+        margin: 0;
+        padding: 40px 20px var(--gap-large);
+        border-radius: 0;
+    }
+
+    .content p {
+        text-align: left;
+    }
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+    letter-spacing: -.01em;
+}
+
+h1 {
+    font-size: var(--font-size-biggest);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: var(--font-size-biger);
+    font-weight: 700;
+}
+
+h3 {
+    font-size: var(--font-size-big);
+    font-weight: 700;
+    margin-top: var(--gap-medium);
+}
+
+h2+h3 {
+    margin-top: 0;
+}
+
+
+
+hr {
+    display: block;
+    border-bottom: var(--border);
+    margin-bottom: var(--gap-medium);
+}
+
+.eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ice);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.summary {
+    max-width: 60ch;
+    color: var(--ink-dim);
+    font-size: 16px;
+    margin-bottom: var(--gap-medium);
+}
+
+.idline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--font-size-small);
+    color: var(--ink-faint);
+    letter-spacing: .02em;
+}
+
+p {
+    margin-block-end: 0.4em;
+    text-align: justify;
+    word-wrap: break-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+}
+
+/* ---------- masthead ---------- */
+.masthead {
+    padding: 56px 0 28px;
+    border-bottom: 1px solid var(--line);
+}
+
+.icon::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 0;
+    background: var(--ice);
+    box-shadow: none;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.icon-scroll::before {
+    -webkit-mask-image: url('svg/icon-scroll.svg');
+    mask-image: url('svg/icon-scroll.svg');
+}
+
+.icon-star::before {
+    -webkit-mask-image: url('svg/icon-star.svg');
+    mask-image: url('svg/icon-star.svg');
+}
+
+.masthead .masthead p.summary {
+    margin: 14px 0 0;
+    max-width: 60ch;
+    color: var(--ink-dim);
+    font-size: 16px;
+}
+
+
+section {
+    margin-top: 40px;
+}
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.section-head .section-head .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+}
+
+.lede {
+    color: var(--ink-dim);
+    max-width: 66ch;
+    margin: 0 0 16px;
+}
+
+/* ---------- panel / callout ---------- */
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.note {
+    border-left: 3px solid var(--star);
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+}
+
+.note .note-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--star);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.note p {
+    margin: 0 0 10px;
+    color: var(--ink);
+}
+
+.note p:last-child {
+    margin-bottom: 0;
+}
+
+.note b {
+    font-weight: 600;
+}
+
+/* ---------- stat grid ---------- */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* линии между ячейками рисуют сами ячейки (внешние края обрезаются overflow),
+   поэтому пустой остаток последней строки остаётся цвета панели */
+.stat {
+    padding: 14px 16px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 0 -1px -1px 0;
+}
+
+.stat .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.stat .v {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.stat .v small {
+    font-size: 11px;
+    color: var(--ink-dim);
+    font-weight: 400;
+    margin-left: 2px;
+}
+
+/* ---------- orbit diagram ---------- */
+.diagram-wrap {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 12px 10px;
+    overflow-x: auto;
+}
+
+.diagram-wrap svg {
+    display: block;
+    min-width: 640px;
+    width: 100%;
+    height: auto;
+}
+
+.diagram-caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    padding: 10px 16px 4px;
+}
+
+/* ---------- table ---------- */
+.tbl-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead th {
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-2);
+    white-space: nowrap;
+}
+
+tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 13.5px;
+    vertical-align: top;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td.num,
+th.num {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+td.name {
+    font-weight: 600;
+}
+
+td .sub {
+    display: block;
+    color: var(--ink-dim);
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.pill {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: .04em;
+    padding: 2px 7px;
+    border-radius: 20px;
+    border: 1px solid currentColor;
+}
+
+.pill.locked {
+    color: var(--warn);
+}
+
+.pill.habitable {
+    color: var(--ok);
+}
+
+.pill.giant {
+    color: var(--ice);
+}
+
+.pill.frozen {
+    color: var(--ink-faint);
+}
+
+/* ---------- moon rings ---------- */
+.moon-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+@media (max-width:640px) {
+    .moon-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ring-wrap {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+/* ---------- footer ---------- */
+footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+a {
+    color: var(--ice);
+}
+
+a:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--ice);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    .masthead .eyebrow::before {
+        animation: pulse 2.6s ease-in-out infinite;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .35;
+    }
+}
+
+
+.mono {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+
+/* ---------- timeline ---------- */
+.content .timeline {
+    list-style: none;
+    position: relative;
+    margin: var(--gap-small) 0 var(--gap-medium);
+    padding-left: var(--gap-medium);
+}
+
+/* вертикальная линия ленты */
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 0;
+    bottom: 0;
+    border-left: var(--border);
+}
+
+.timeline-event {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr) auto;
+    gap: var(--gap-small);
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.timeline-event:last-child {
+    border-bottom: none;
+}
+
+/* точка события на линии */
+.timeline-event::before {
+    content: "";
+    position: absolute;
+    left: calc(5px - var(--gap-medium) - 4px);
+    top: 1.05em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--star);
+    box-shadow: 0 0 0 3px var(--paper);
+}
+
+.timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--font-size-small);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+    color: var(--ice);
+    white-space: nowrap;
+}
+
+.timeline-description {
+    color: var(--ink);
+}
+
+.timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.timeline-tags .pill {
+    color: var(--ink-dim);
+}
+
+@media (max-width: 640px) {
+    .timeline-event {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 2px var(--gap-small);
+    }
+
+    .timeline-date {
+        grid-column: 1 / -1;
+    }
+}

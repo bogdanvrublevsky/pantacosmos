@@ -1,0 +1,5 @@
+# Оглавление генерируется index.py (локально и в workflow публикации)
+index.md
+
+__pycache__/
+.vscode/

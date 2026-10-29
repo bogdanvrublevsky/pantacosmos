@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека Пантакосма</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/sidebar.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+    <script src="assets/timeline.js" defer></script>
+    <script src="assets/main.js" defer></script>
+</head>
+
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+            <div class="sidebar-title">
+                <span class="eyebrow icon icon-scroll">Библиотека</span>
+                Пантакосма
+            </div>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="toc">Оглавление</button>
+            <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-controls="toc"></button>
+        </div>
+        <div id="toc"></div>
+    </nav>
+    <main class="content" id="content"></main>
+</body>
+
+</html>
