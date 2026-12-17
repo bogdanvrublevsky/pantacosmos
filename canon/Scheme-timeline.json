@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pantocosmos.example/schemas/timeline.json",
+  "title": "Pantocosmos Timeline",
+  "description": "Validation schema for canon/99 Timeline.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "events"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "order",
+        "display"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "cosmic",
+            "era",
+            "relative",
+            "absolute",
+            "range",
+            "unknown"
+          ]
+        },
+        "order": {
+          "type": [
+            "integer",
+            "number",
+            "null"
+          ]
+        },
+        "era": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "display": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "endValue": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "date",
+        "category",
+        "importance",
+        "visibility",
+        "description",
+        "entities",
+        "links",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+-[0-9]{3,}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "endDate": {
+          "$ref": "#/$defs/date"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "importance": {
+          "enum": [
+            "minor",
+            "normal",
+            "major",
+            "turning_point"
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "gm_only",
+            "secret"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "canon",
+            "provisional",
+            "open",
+            "legend",
+            "disputed"
+          ]
+        }
+      }
+    }
+  }
+}
