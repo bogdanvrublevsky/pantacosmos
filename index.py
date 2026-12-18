@@ -32,11 +32,14 @@ def get_title(path: Path) -> str:
 
 def sorted_entries(directory: Path) -> list[Path]:
     # Порядок задаётся необязательным файлом .order в каталоге: по одному имени файла/папки на строку.
+    # Строка с "!" в начале скрывает элемент из оглавления (сам файл остаётся доступен по прямой ссылке).
     # Не перечисленные в нём элементы идут следом: сначала папки, потом файлы, по алфавиту.
     order_file = directory / ORDER_FILE
     order = order_file.read_text(encoding="utf-8").split("\n") if order_file.exists() else []
-    rank = {name.strip(): i for i, name in enumerate(order) if name.strip()}
-    return sorted(directory.iterdir(),
+    names = [name.strip() for name in order if name.strip()]
+    hidden = {name[1:].strip() for name in names if name.startswith("!")}
+    rank = {name: i for i, name in enumerate(names)}
+    return sorted((p for p in directory.iterdir() if p.name not in hidden),
                   key=lambda p: (rank.get(p.name, len(rank)), p.is_file(), p.name.lower()))
 
 

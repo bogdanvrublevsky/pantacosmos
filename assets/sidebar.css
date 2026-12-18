@@ -2,8 +2,8 @@
     position: sticky;
     top: 0;
     height: 100vh;
-    overflow-y: auto;
-    scrollbar-gutter: stable;
+    display: flex;
+    flex-direction: column;
     background: var(--panel);
     border-right: 1px solid var(--line);
     padding: var(--gap-medium);
@@ -19,8 +19,66 @@
     border-bottom: 1px solid var(--line);
 }
 
+.sidebar-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* прокручивается только список страниц, выбор темы всегда виден внизу */
+.sidebar #toc {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+
+/* список обрезает всё, что выходит за край, поэтому рамка фокуса внутри ссылки */
+.sidebar #toc a:focus-visible {
+    outline-offset: -2px;
+}
+
+.theme-picker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-small);
+    margin-top: var(--gap-small);
+    padding-top: var(--gap-small);
+    border-top: 1px solid var(--line);
+    color: var(--ink-dim);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.theme-picker select {
+    flex: 1;
+    min-width: 0;
+    max-width: 160px;
+    padding: 6px 8px;
+    color: var(--ink);
+    color-scheme: dark;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-family: var(--font-main);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.theme-picker select:focus-visible {
+    outline: 2px solid var(--ice);
+    outline-offset: 2px;
+}
+
 /* вывеска библиотеки */
 .sidebar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-family: var(--font-heading);
     font-size: 1.6rem;
     font-weight: 600;
@@ -28,13 +86,15 @@
     color: var(--ink);
 }
 
-.sidebar-title .eyebrow {
-    margin-bottom: 4px;
-    color: var(--star);
-}
-
-.sidebar-title .eyebrow::before {
+/* свиток высотой в две строки названия; в самом SVG вокруг рисунка пустые поля
+   (он занимает 24 из 32 единиц), поэтому маска увеличена на треть */
+.sidebar-title::before {
+    flex: none;
+    width: 48px;
+    height: 48px;
     background: var(--star);
+    -webkit-mask-size: 133.3%;
+    mask-size: 133.3%;
 }
 
 .menu-toggle {
@@ -91,7 +151,7 @@
     }
 
     .sidebar-collapsed .sidebar-title,
-    .sidebar-collapsed #toc {
+    .sidebar-collapsed .sidebar-body {
         display: none;
     }
 }
@@ -166,7 +226,8 @@
 
 @media (max-width: 800px) {
     .sidebar {
-        position: static;
+        z-index: 10;
+        display: block;
         height: auto;
         border-right: none;
         border-bottom: 1px solid var(--line);
@@ -188,12 +249,26 @@
         display: none;
     }
 
-    .sidebar #toc {
+    /* меню выпадает поверх страницы и не сдвигает её; 100% здесь — высота шапки */
+    .sidebar-body {
         display: none;
-        padding-top: var(--gap-small);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - 100%);
+        max-height: calc(100dvh - 100%);
+        padding: var(--gap-small) 20px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, .4);
     }
 
-    .sidebar.open #toc {
-        display: block;
+    .sidebar.open .sidebar-body {
+        display: flex;
+    }
+
+    .sidebar #toc {
+        overscroll-behavior: contain;
     }
 }

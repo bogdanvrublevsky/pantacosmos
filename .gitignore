@@ -1,5 +1,6 @@
 # Оглавление генерируется index.py (локально и в workflow публикации)
 index.md
+open-questions.md
 
 __pycache__/
 .vscode/

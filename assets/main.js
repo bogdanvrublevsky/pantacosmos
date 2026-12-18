@@ -17,6 +17,14 @@ function setMenuOpen(open) {
 
 menuToggle.addEventListener('click', () => setMenuOpen(!sidebar.classList.contains('open')));
 
+// Открытое меню лежит поверх страницы: нажатие мимо него или Escape его закрывает
+document.addEventListener('click', e => {
+    if (!sidebar.contains(e.target)) setMenuOpen(false);
+});
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setMenuOpen(false);
+});
+
 // Состояние сайдбара хранится в localStorage; если хранилище недоступно, всё работает без него
 const store = {
     get(key, fallback) {
@@ -41,6 +49,22 @@ function setCollapsed(collapsed) {
 
 collapseToggle.addEventListener('click', () => setCollapsed(!document.body.classList.contains('sidebar-collapsed')));
 setCollapsed(store.get('sidebarCollapsed', false));
+
+// Тема оформления: значения в списке соответствуют html[data-theme] в themes.css
+const themeSelect = document.getElementById('theme-select');
+
+function setTheme(theme) {
+    // Неизвестное сохранённое значение (например, удалённая тема) заменяем первой темой списка
+    themeSelect.value = theme;
+    if (themeSelect.selectedIndex < 0) themeSelect.selectedIndex = 0;
+    document.documentElement.dataset.theme = themeSelect.value;
+}
+
+themeSelect.addEventListener('change', () => {
+    setTheme(themeSelect.value);
+    store.set('theme', themeSelect.value);
+});
+setTheme(store.get('theme', 'folio'));
 
 // Особые рендеры по имени файла: принимают текст файла и возвращают HTML
 const renderers = {
