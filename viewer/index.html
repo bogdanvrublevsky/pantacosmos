@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Персонаж</title>
+  <link rel="preload" href="../assets/Poiret_One/PoiretOne-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="../assets/Viaoda_Libre/ViaodaLibre-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="style-main.css" as="style" />
+  <link rel="preload" href="style.css" as="style" />
+  <link rel="stylesheet" href="style-main.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="shortcut icon" href="../assets/favicon.svg" type="image/x-icon" />
+  <script src="script.js" type="module" defer></script>
+</head>
+
+<body data-page-type="character" data-level="fiction">
+  <!-- <div id="status-output">Статус сервера</div> -->
+  <!-- <div id="modal-container"></div> -->
+  <main>
+    <section id="info" class="fancy-border">
+      <div class="heading">
+        <h2>Персонаж</h2>
+        <span data-render="character.displayName"></span>
+      </div>
+
+      <div id="char-main">
+        <div id="avatar" data-render="character.images"></div>
+        <div id="figure" data-render="figure"></div>
+        <div id="attr">
+          <span data-render="character.species"></span>
+          <span data-render="character.class"></span>
+          <span data-render="character.appearance.height">Рост</span>
+          <span data-render="character.lineage"></span>
+          <span data-render="character.birthDate"></span>
+        </div>
+
+        <div id="skills">
+          <div style="background: var(--color-yellow)" data-render="character.proficiencies.athletics">
+            Атлетика
+          </div>
+          <div style="background: var(--color-green)" data-render="character.proficiencies.acrobatics">
+            Акробатика
+          </div>
+          <div style="background: var(--color-green)" data-render="character.proficiencies.sleight-of-hand">
+            Ловкость рук
+          </div>
+          <div style="background: var(--color-green)" data-render="character.proficiencies.stealth">
+            Скрытность
+          </div>
+          <div style="background: var(--color-purple)" data-render="character.proficiencies.investigation">
+            Анализ
+          </div>
+          <div style="background: var(--color-purple)" data-render="character.proficiencies.history">
+            История
+          </div>
+          <div style="background: var(--color-purple)" data-render="character.proficiencies.arcana">
+            Магия
+          </div>
+          <div style="background: var(--color-purple)" data-render="character.proficiencies.nature">
+            Природа
+          </div>
+          <div style="background: var(--color-purple)" data-render="character.proficiencies.religion">
+            Религия
+          </div>
+          <div style="background: var(--color-yellow)" data-render="character.stats.str">
+            Сил
+          </div>
+          <div style="grid-row: span 3; background: var(--color-green)" data-render="character.stats.dex">
+            Лов
+          </div>
+          <div style="grid-row: span 5; background: var(--color-purple)" data-render="character.stats.int">
+            Инт
+          </div>
+          <div style="grid-row: span 4; background: var(--color-blue)" data-render="character.stats.wis">
+            Муд
+          </div>
+          <div style="background: var(--color-grey)" data-render="character.stats.con">
+            Тел
+          </div>
+          <div style="grid-row: span 4; background: var(--color-red)" data-render="character.stats.cha">
+            Хар
+          </div>
+          <div style="background: var(--color-blue)" data-render="character.proficiencies.perception">
+            Внимательность
+          </div>
+          <div style="background: var(--color-blue)" data-render="character.proficiencies.survival">
+            Выживание
+          </div>
+          <div style="background: var(--color-blue)" data-render="character.proficiencies.medicine">
+            Медицина
+          </div>
+          <div style="background: var(--color-blue)" data-render="character.proficiencies.insight">
+            Проницательность
+          </div>
+          <div style="background: var(--color-blue)" data-render="character.proficiencies.animal-handling">
+            Уход за животными
+          </div>
+          <div style="background: var(--color-red)" data-render="character.proficiencies.performance">
+            Выступление
+          </div>
+          <div style="background: var(--color-red)" data-render="character.proficiencies.intimidation">
+            Запугивание
+          </div>
+          <div style="background: var(--color-red)" data-render="character.proficiencies.deception">
+            Обман
+          </div>
+          <div style="background: var(--color-red)" data-render="character.proficiencies.persuation">
+            Убеждение
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="items" class="fancy-border">
+      <h2>Предметы</h2>
+      <div data-render="character.inventory"></div>
+    </section>
+    <section class="fancy-border">
+      <h2>Способности</h2>
+      <div class="content"></div>
+    </section>
+    <section id="bio" class="fancy-border">
+      <h2>Биография</h2>
+    </section>
+    <section id="tasks" class="fancy-border">
+      <h2>Задачи</h2>
+    </section>
+    <section id="connections" class="fancy-border">
+      <h2>Связи</h2>
+    </section>
+  </main>
+</body>
+
+</html>
