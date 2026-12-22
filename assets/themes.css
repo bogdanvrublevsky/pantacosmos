@@ -1,0 +1,53 @@
+/* Темы оформления. Тема «Бета» — базовые значения из styles.css,
+   по умолчанию включён «Фолиант» (index.html и main.js).
+   Новая тема: блок html[data-theme="..."] здесь и <option> в index.html.
+   Токены на html красят навигацию и фон страницы, токены на .content — саму страницу */
+
+/* ---------- Фолиант: меню из «Пергамента», статьи и фон под ними из «Беты» ---------- */
+/* ---------- Пергамент ---------- */
+html[data-theme="parchment"] {
+    --void: #F3E9D6;
+}
+
+/* меню у обеих тем общее */
+html[data-theme="parchment"],
+html[data-theme="folio"] {
+    --panel: #17191B;
+    --panel-2: #24272A;
+    --line: #34383B;
+    --line-soft: #2A2D30;
+    --ink: #F3E9D6;
+    --ink-dim: #B5AA98;
+    --ink-faint: #857C6E;
+    --star: #B88A48;
+    --star-soft: #3A2F1F;
+    /* в навигации активный пункт золотой, а не голубой */
+    --ice: #D0A462;
+    --ice-soft: #2E281F;
+}
+
+html[data-theme="parchment"] .content {
+    --paper: #F3E9D6;
+    --panel: #EBDFC8;
+    --panel-2: #E3D5BA;
+    --ink: #302820;
+    --ink-dim: #5C5042;
+    --ink-faint: #75664F;
+    --line: #D0BF9F;
+    --line-soft: #DFD1B6;
+    --star: #B88A48;
+    /* золото на светлом фоне слишком бледное для мелкого текста */
+    --star-text: #7C5A26;
+    --star-soft: #E6D3B0;
+    --ice: #365D78;
+    --ice-soft: #D9DBD2;
+
+    /* лист сливается с фоном страницы */
+    box-shadow: none;
+}
+
+/* Свитки остаются отдельным листом, чуть темнее фона */
+html[data-theme="parchment"] .content[data-kind="scroll"] {
+    --paper: #EBDDBD;
+    box-shadow: 0 1px 3px rgba(48, 40, 32, .25), 0 12px 30px rgba(48, 40, 32, .12);
+}

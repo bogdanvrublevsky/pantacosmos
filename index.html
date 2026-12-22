@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="folio">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека Пантакосма</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/sidebar.css">
+    <link rel="stylesheet" href="assets/themes.css">
+    <script>
+        // Тема ставится до первой отрисовки, чтобы страница не мигала; переключатель — в main.js
+        try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('theme')) || 'folio'; } catch { }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+    <script src="assets/timeline.js" defer></script>
+    <script src="assets/main.js" defer></script>
+</head>
+
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+            <div class="sidebar-title icon icon-scroll">
+                <span>Библиотека<br>Пантакосма</span>
+            </div>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="sidebar-body">Оглавление</button>
+            <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-controls="sidebar-body"></button>
+        </div>
+        <div class="sidebar-body" id="sidebar-body">
+            <div id="toc"></div>
+            <label class="theme-picker">
+                Тема
+                <select id="theme-select">
+                    <option value="folio">Фолиант</option>
+                    <option value="parchment">Пергамент</option>
+                    <option value="beta">Бета</option>
+                </select>
+            </label>
+        </div>
+    </nav>
+    <main class="content" id="content"></main>
+</body>
+
+</html>
