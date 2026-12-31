@@ -1,45 +1,58 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="folio">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Библиотека Пантакосма</title>
-    <link rel="stylesheet" href="assets/styles.css">
-    <link rel="stylesheet" href="assets/sidebar.css">
-    <link rel="stylesheet" href="assets/themes.css">
-    <script>
-        // Тема ставится до первой отрисовки, чтобы страница не мигала; переключатель — в main.js
-        try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('theme')) || 'folio'; } catch { }
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
-    <script src="assets/timeline.js" defer></script>
-    <script src="assets/main.js" defer></script>
+    <title>Пантакосм</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: #001b4e;
+            color: white;
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        h1 {
+            flex-basis: 100%;
+            text-align: center;
+        }
+
+        a {
+            display: flex;
+            height: 200px;
+            width: 200px;
+            border-radius: 16px;
+            background-color: #bbbbbb60;
+
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        a:hover {
+            background-color: #bbbbbb90;
+        }
+    </style>
 </head>
 
 <body>
-    <nav class="sidebar" id="sidebar">
-        <div class="sidebar-head">
-            <div class="sidebar-title icon icon-scroll">
-                <span>Библиотека<br>Пантакосма</span>
-            </div>
-            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
-                aria-controls="sidebar-body">Оглавление</button>
-            <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-controls="sidebar-body"></button>
-        </div>
-        <div class="sidebar-body" id="sidebar-body">
-            <div id="toc"></div>
-            <label class="theme-picker">
-                Тема
-                <select id="theme-select">
-                    <option value="folio">Фолиант</option>
-                    <option value="parchment">Пергамент</option>
-                    <option value="beta">Бета</option>
-                </select>
-            </label>
-        </div>
-    </nav>
-    <main class="content" id="content"></main>
+    <main>
+        <h1>Пантакосм</h1>
+        <a href="lib/">Библиотека</a>
+        <a href="profile/">Профиль игрока</a>
+    </main>
 </body>
 
 </html>

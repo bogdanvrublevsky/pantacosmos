@@ -10,8 +10,9 @@
 | [open-questions.md](open-questions.md) | Нерешённые вопросы по канону |
 | [lib/](lib/) | Материалы сайта для игроков. `Энциклопедия/` — статьи по разделам (космология, история, география, народы, религия и т. д.), `Свитки/` — внутримировые тексты (лекции и т. п.) |
 | `lib/**/.order` | Порядок страниц и разделов в навигации сайта |
-| [index.py](index.py) | Собирает из `lib/` оглавление `index.md` для навигации сайта |
-| [index.html](index.html), [assets/](assets/) | Сайт: страница, скрипты, стили, иконки |
+| [index.html](index.html) | Главная страница сайта |
+| [lib/index.html](lib/index.html), [assets/](assets/) | Библиотека: страница, скрипты, стили, иконки |
+| [lib/index.py](lib/index.py) | Собирает из `lib/` оглавление `lib/index.md` для навигации библиотеки |
 | [.github/workflows/pages.yml](.github/workflows/pages.yml) | Публикация сайта на GitHub Pages при пуше в `main` |
 
 

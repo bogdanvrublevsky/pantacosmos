@@ -1,7 +1,7 @@
 const toc = document.getElementById('toc');
 const content = document.getElementById('content');
-// Корневой каталог библиотеки: все пути страниц считаются от него и в адресе он не показывается
-const ROOT = 'lib/';
+// Библиотека и её страницы находятся в этом каталоге
+const ROOT = './';
 const base = new URL(ROOT, location.href);
 // Каталог внутриигровых текстов внутри ROOT
 const SCROLLS = 'Свитки/';
@@ -75,7 +75,7 @@ const renderers = {
 const currentPage = () => new URLSearchParams(location.search).get('page');
 
 // Превращает ссылку в путь внутри ROOT или null для внешних.
-// Ссылки из содержимого страницы считаются от этой страницы, ссылки сайдбара — от index.html
+// Ссылки из содержимого страницы считаются от этой страницы, ссылки сайдбара — от lib/index.html
 function toPage(href, from) {
     const url = new URL(href, from ? new URL(from, base) : location.href);
     if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return null;

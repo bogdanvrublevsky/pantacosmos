@@ -1,7 +1,8 @@
 /* Темы оформления. Тема «Бета» — базовые значения из styles.css,
-   по умолчанию включён «Фолиант» (index.html и main.js).
-   Новая тема: блок html[data-theme="..."] здесь и <option> в index.html.
-   Токены на html красят навигацию и фон страницы, токены на .content — саму страницу */
+   по умолчанию включён «Фолиант» (lib/index.html и main.js).
+   Новая тема: блок html[data-theme="..."] здесь и <option> в lib/index.html.
+   Токены на html красят навигацию и фон страницы, токены на .content — саму страницу.
+   Эффекты бумаги (зерно, сгибы, пятна, рваные края) — слоты из paper.css */
 
 /* ---------- Фолиант: меню из «Пергамента», статьи и фон под ними из «Беты» ---------- */
 /* ---------- Пергамент ---------- */
@@ -9,9 +10,13 @@ html[data-theme="parchment"] {
     --void: #F3E9D6;
 }
 
-/* меню у обеих тем общее */
+/* меню общее у всех тем, кроме «Беты» */
 html[data-theme="parchment"],
-html[data-theme="folio"] {
+html[data-theme="folio"],
+html[data-theme="letter"],
+html[data-theme="desk"],
+html[data-theme="fragment"],
+html[data-theme="ancient"] {
     --panel: #17191B;
     --panel-2: #24272A;
     --line: #34383B;
@@ -50,4 +55,85 @@ html[data-theme="parchment"] .content {
 html[data-theme="parchment"] .content[data-kind="scroll"] {
     --paper: #EBDDBD;
     box-shadow: 0 1px 3px rgba(48, 40, 32, .25), 0 12px 30px rgba(48, 40, 32, .12);
+}
+
+/* ---------- Темы с эффектами бумаги (слоты описаны в paper.css) ---------- */
+
+/* Письмо: сложенный вчетверо лист с рельефом волокон и кляксой */
+html[data-theme="letter"] {
+    --void: #1B1D20;
+}
+
+html[data-theme="letter"] .content {
+    --paper: #EBE6DA;
+    --ink: #363028;
+    --ink-dim: #5E5446;
+    --ink-faint: #857A69;
+    --sheet-relief: var(--tex-relief);
+    --sheet-folds: var(--tex-folds);
+    --sheet-ink: var(--tex-ink);
+    --sheet-burn: inset 0 0 45px rgba(135, 118, 92, .38);
+}
+
+/* Черновик: рабочий лист мастера — залом, след от кружки и клякса */
+html[data-theme="desk"] {
+    --void: #2B2119;
+}
+
+html[data-theme="desk"] .content {
+    --paper: #EBE6DA;
+    --ink: #363028;
+    --ink-dim: #5E5446;
+    --ink-faint: #857A69;
+    --sheet-relief: var(--tex-relief);
+    --sheet-crease: var(--tex-crease);
+    --sheet-coffee: var(--tex-coffee);
+    --sheet-ink: var(--tex-ink);
+    --sheet-burn: inset 0 0 45px rgba(135, 118, 92, .38);
+}
+
+/* Обрывок: страница, вырванная из книги, — рваные верх и низ, залом */
+html[data-theme="fragment"] {
+    --void: #2A1D14;
+}
+
+html[data-theme="fragment"] .content {
+    --paper: #F1E6CC;
+    --sheet-grain: var(--tex-grain);
+    --sheet-relief: var(--tex-relief);
+    --sheet-crease: var(--tex-crease);
+    --sheet-burn: inset 0 0 70px rgba(143, 89, 34, .55);
+    --sheet-filter: url(#paper-torn);
+    --torn-top: 1;
+    --torn-bottom: 1;
+    --sheet-drop: 2px 3px 20px 12px rgba(0, 0, 0, .7);
+    box-shadow: none;
+}
+
+/* Древний свиток: светлый пергамент с обожжёнными краями, рваный со всех сторон, со сгибами */
+html[data-theme="ancient"] {
+    --void: #2A1D14;
+}
+
+html[data-theme="ancient"] .content {
+    --paper: #FFFEF0;
+    --panel: #F3E6CC;
+    --panel-2: #EBDABA;
+    --ink: #4A2A12;
+    --ink-dim: #6E4422;
+    --ink-faint: #8E6A48;
+    --line: #D8BE96;
+    --line-soft: #E8D6B6;
+    --star: #7F3300;
+    --star-soft: #EBCFAE;
+    --sheet-grain: var(--tex-grain);
+    --sheet-folds: var(--tex-folds);
+    --sheet-burn: inset 0 0 125px #8F5922;
+    --sheet-filter: url(#paper-torn);
+    --torn-top: 1;
+    --torn-right: 1;
+    --torn-bottom: 1;
+    --torn-left: 1;
+    --sheet-drop: 2px 3px 20px 12px #000;
+    box-shadow: none;
 }
