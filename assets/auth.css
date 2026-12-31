@@ -1,0 +1,57 @@
+.sidebar-controls {
+    margin-top: auto;
+}
+
+.sidebar-controls .theme-picker {
+    margin-top: var(--gap-small);
+}
+
+.auth-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.auth-button {
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.auth-button:hover {
+    border-color: var(--ice);
+    color: var(--ice);
+}
+
+.auth-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.auth-user {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    color: var(--ink-dim);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.auth-status {
+    flex: 1 1 100%;
+    color: var(--warn);
+    font-size: 12px;
+}
+
+.auth-status:empty {
+    display: none;
+}

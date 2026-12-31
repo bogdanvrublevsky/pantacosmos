@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="folio">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль игрока</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="../assets/sidebar.css">
+    <link rel="stylesheet" href="../assets/paper.css">
+    <link rel="stylesheet" href="../assets/themes.css">
+    <link rel="stylesheet" href="../assets/auth.css">
+    <script>
+        try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('theme')) || 'folio'; } catch { }
+    </script>
+    <script src="../assets/profile-ui.js" defer></script>
+    <script type="module" src="../assets/auth-ui.js"></script>
+</head>
+
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+            <span class="sidebar-title">Профиль игрока</span>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="sidebar-body">Меню</button>
+            <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-controls="sidebar-body"></button>
+        </div>
+        <div class="sidebar-body" id="sidebar-body">
+            <div id="toc">
+                <ul>
+                    <li><a href="../">Главная</a></li>
+                    <li><a href="../lib/">Библиотека</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-controls">
+                <label class="theme-picker">
+                    Тема
+                    <select id="theme-select">
+                        <option value="folio">Фолиант</option>
+                        <option value="parchment">Пергамент</option>
+                        <option value="letter">Письмо</option>
+                        <option value="desk">Черновик</option>
+                        <option value="fragment">Обрывок</option>
+                        <option value="ancient">Древний свиток</option>
+                        <option value="beta">Бета</option>
+                    </select>
+                </label>
+                <div class="auth-panel" data-auth-panel></div>
+            </div>
+        </div>
+    </nav>
+    <main class="content">
+        <h1>Профиль игрока</h1>
+        <p data-profile-summary>Проверяем авторизацию…</p>
+    </main>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <filter id="paper-torn">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="5" seed="1" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="32" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+</body>
+
+</html>

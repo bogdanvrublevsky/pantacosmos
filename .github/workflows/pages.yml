@@ -1,5 +1,5 @@
 # Публикация на GitHub Pages: при каждом пуше в main ветка gh-pages пересоздаётся с нуля
-# и содержит главную страницу (index.html), библиотеку (lib/), assets/ и страницу персонажей (viewer/).
+# и содержит главную страницу (index.html), библиотеку (lib/), профиль (profile/), assets/ и viewer/.
 # В настройках репозитория Pages должен публиковаться из ветки gh-pages (корень).
 name: Publish to GitHub Pages
 
@@ -32,7 +32,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html assets lib viewer _site/
+          cp -r index.html assets lib profile viewer _site/
           # Без Jekyll: иначе GitHub выкинет файлы, начинающиеся с точки или подчёркивания (.order и т. п.)
           touch _site/.nojekyll
 
