@@ -1,0 +1,108 @@
+/* Эффекты бумаги для листа .content (по мотивам черновиков из drafts/).
+
+   Лист рисуется отдельным слоем .content::before, поэтому фильтры и текстуры
+   не искажают текст. Каждый эффект — слот-переменная; по умолчанию все выключены,
+   тема в themes.css включает нужные:
+
+     --sheet-grain:  var(--tex-grain)      зерно бумаги (обычное наложение)
+     --sheet-relief: var(--tex-relief)     рельеф волокон (наложение overlay)
+     --sheet-folds:  var(--tex-folds)      сгибы крест-накрест
+     --sheet-crease: var(--tex-crease)     локальный залом в верхней части листа
+     --sheet-coffee: var(--tex-coffee)     след от кружки в правом верхнем углу
+     --sheet-ink:    var(--tex-ink)        чернильная клякса
+     --sheet-burn:   inset 0 0 125px #8f5922     потемневшие края (inset-тень)
+     --sheet-filter: url(#paper-torn)      рваные края (фильтр лежит в lib/index.html)
+     --torn-top / -right / -bottom / -left: 1   какие края рвать (без фильтра не действуют)
+     --sheet-drop:   2px 3px 20px 12px #000      тень под рваным листом
+                     (обычную box-shadow листа при этом стоит выключить)
+
+   Позиции пятен и залома: --coffee-pos, --ink-pos, --crease-pos. */
+
+:root {
+    /* зерно: коричневый шум с прозрачностью (из parchment.html) */
+    --tex-grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 .5 0 0 0 -.14'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+
+    /* рельеф волокон: шум, освещённый сбоку (из Untitled-1.html и stain.html, data-URI починен) */
+    --tex-relief: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feDiffuseLighting lighting-color='%23fff' surfaceScale='1.1'><feDistantLight azimuth='45' elevation='60'/></feDiffuseLighting></filter><rect width='200' height='200' filter='url(%23g)' opacity='.18'/></svg>");
+
+    /* сгибы сложенного вчетверо листа */
+    --tex-folds:
+        linear-gradient(90deg, #0000 47%, #96320026 50%, #fff6 50%, #fff0 53%),
+        linear-gradient(#0000 47%, #96320026 50%, #fff6 50%, #fff0 53%);
+
+    /* локальный залом: профиль сгиба, обрезанный эллиптической маской и искривлённый шумом */
+    --tex-crease: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='320'><defs><linearGradient id='c' x1='.62' y1='0' x2='.38' y2='1'><stop offset='.42' stop-color='%235f4e36' stop-opacity='0'/><stop offset='.46' stop-color='%235f4e36' stop-opacity='.06'/><stop offset='.49' stop-color='%235f4e36' stop-opacity='.19'/><stop offset='.502' stop-color='%23fffcf5' stop-opacity='.8'/><stop offset='.525' stop-color='%23fffcf5' stop-opacity='.25'/><stop offset='.56' stop-color='%235f4e36' stop-opacity='.07'/><stop offset='.61' stop-color='%235f4e36' stop-opacity='0'/></linearGradient><radialGradient id='m'><stop offset='.15' stop-color='%23fff'/><stop offset='.45' stop-color='%23fff' stop-opacity='.4'/><stop offset='.75' stop-color='%23fff' stop-opacity='0'/></radialGradient><mask id='k'><rect width='480' height='320' fill='url(%23m)'/></mask><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='3' seed='4'/><feDisplacementMap in='SourceGraphic' scale='24' xChannelSelector='R' yChannelSelector='G'/><feGaussianBlur stdDeviation='.6'/></filter></defs><g mask='url(%23k)'><rect width='480' height='320' fill='url(%23c)' filter='url(%23w)'/></g></svg>");
+
+    /* кофейное кольцо: пигмент собирается у края, второе кольцо — кружку ставили дважды */
+    --tex-coffee: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><defs><radialGradient id='r' cx='.48' cy='.52' r='.5'><stop offset='0' stop-color='%238a5c2e' stop-opacity='.06'/><stop offset='.82' stop-color='%238a5c2e' stop-opacity='.11'/><stop offset='.92' stop-color='%23663e1a' stop-opacity='.38'/><stop offset='.97' stop-color='%23543012' stop-opacity='.45'/><stop offset='1' stop-color='%23543012' stop-opacity='.3'/></radialGradient><filter id='l'><feTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='4' seed='11'/><feDisplacementMap in='SourceGraphic' scale='12' xChannelSelector='R' yChannelSelector='G'/><feGaussianBlur stdDeviation='.4'/></filter></defs><g filter='url(%23l)'><circle cx='84' cy='96' r='70' fill='none' stroke='%23784e26' stroke-opacity='.16' stroke-width='3'/><circle cx='90' cy='90' r='70' fill='url(%23r)'/></g></svg>");
+
+    /* чернильная клякса: густое ядро и водянистый ореол */
+    --tex-ink: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='130' height='130'><defs><radialGradient id='i' cx='.45' cy='.45' r='.5'><stop offset='0' stop-color='%23181e30' stop-opacity='.82'/><stop offset='.56' stop-color='%231c243a' stop-opacity='.75'/><stop offset='.64' stop-color='%23232d48' stop-opacity='.88'/><stop offset='.7' stop-color='%23415273' stop-opacity='.22'/><stop offset='.9' stop-color='%234b5c7d' stop-opacity='.12'/><stop offset='1' stop-color='%234b5c7d' stop-opacity='0'/></radialGradient><filter id='l'><feTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='4' seed='7'/><feDisplacementMap in='SourceGraphic' scale='18' xChannelSelector='R' yChannelSelector='G'/><feGaussianBlur stdDeviation='.3'/></filter></defs><ellipse cx='65' cy='65' rx='52' ry='48' fill='url(%23i)' filter='url(%23l)'/></svg>");
+}
+
+.content {
+    position: relative;
+    isolation: isolate;
+    /* бумагу рисует ::before */
+    background: none;
+}
+
+/* Лист */
+.content::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+
+    /* С ровной стороны лист выступает на 16px, и волнистый край срезает clip-path.
+       С рваной стороны выступа нет, а обрезка отодвинута наружу. */
+    inset:
+        calc(-16px * (1 - var(--torn-top, 0)))
+        calc(-16px * (1 - var(--torn-right, 0)))
+        calc(-16px * (1 - var(--torn-bottom, 0)))
+        calc(-16px * (1 - var(--torn-left, 0)));
+    clip-path: inset(
+        calc(16px - 56px * var(--torn-top, 0))
+        calc(16px - 56px * var(--torn-right, 0))
+        calc(16px - 56px * var(--torn-bottom, 0))
+        calc(16px - 56px * var(--torn-left, 0)));
+
+    background-color: var(--paper);
+    /* порядок слоёв фиксирован: сверху вниз */
+    background-image:
+        var(--sheet-coffee, none),
+        var(--sheet-ink, none),
+        var(--sheet-crease, none),
+        var(--sheet-folds, linear-gradient(#0000, #0000), linear-gradient(#0000, #0000)),
+        var(--sheet-relief, none),
+        var(--sheet-grain, none);
+    background-position:
+        var(--coffee-pos, right 36px top 40px),
+        var(--ink-pos, left 56px bottom 48px),
+        var(--crease-pos, left 22% top 140px),
+        0 0, 0 0, 0 0, 0 0;
+    background-size: 180px 180px, 130px 130px, 480px 320px, 100% 100%, 100% 100%, 200px 200px, 200px 200px;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+    background-blend-mode: multiply, multiply, normal, normal, normal, overlay, normal;
+    box-shadow: var(--sheet-burn, none);
+    filter: var(--sheet-filter, none);
+}
+
+/* Тень под листом: прямоугольник отступает внутрь, чтобы не торчать из-под рваных краёв */
+.content::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    z-index: -2;
+    pointer-events: none;
+    box-shadow: var(--sheet-drop, none);
+}
+
+/* На телефоне лист во всю ширину: рваные бока срезал бы overflow, оставляем только верх и низ */
+@media (max-width: 800px) {
+    .content::before {
+        inset: calc(-16px * (1 - var(--torn-top, 0))) -16px calc(-16px * (1 - var(--torn-bottom, 0)));
+        clip-path: inset(calc(16px - 56px * var(--torn-top, 0)) 16px calc(16px - 56px * var(--torn-bottom, 0)));
+    }
+}

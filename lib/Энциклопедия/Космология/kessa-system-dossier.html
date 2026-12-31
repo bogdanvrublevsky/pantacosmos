@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Досье системы Кесса</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="masthead">
+        <div class="eyebrow icon icon-star">Досье звёздной системы · рабочий вариант</div>
+        <h1>Система Кесса</h1>
+        <p class="summary">Оранжевый карлик с пятью планетами, выстроенный вокруг одного ключевого требования:
+            обитаемый
+            мир
+            с годом в 360 суток, сутками в 24 часа и без приливного захвата — с тремя лунами на резонансных орбитах.
+            Названия
+            условные, меняйте как хочется.</p>
+        <div class="idline mono">KESSA · K3V · 0.80 M☉ · 5 планет · 1 обитаемая · 3 луны</div>
+    </div>
+
+
+    <section>
+        <div class="note">
+            <span class="note-label">Примечание — почему звезда не настоящий красный карлик</span>
+            <p>По задаче требовалась обитаемая планета у красного карлика с <b>годом в 360 суток</b>. Физически это
+                не
+                сочетается: обитаемая зона красного карлика лежит настолько близко к звезде (третий закон Кеплера
+                плюс низкая
+                светимость), что орбитальные периоды там — от нескольких суток до пары месяцев, не больше. Пример —
+                TRAPPIST-1,
+                все семь планет которого обращаются за 1.5–19 суток. Чтобы получить полноценный год при комфортной
+                температуре,
+                нужна более яркая и крупная звезда.</p>
+            <p>Поэтому Кесса задана как <b>оранжевый карлик класса K3V</b> — всё ещё маленькая, холодная и куда
+                более
+                долгоживущая, чем Солнце, просто на класс "теплее" настоящего красного карлика. На расстоянии 0.92
+                а.е. её
+                обитаемая зона даёт почти ровно 360 суток, и заодно решает проблему приливного захвата: на такой
+                дистанции
+                время
+                захвата превышает возраст Вселенной — ровно по той же причине, по которой Земля не захвачена
+                Солнцем. Никаких
+                искусственных подпорок вроде подкрутки эксцентриситета для этого не понадобилось — само решилось
+                выбором
+                звезды.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-head">
+            <h2>Звезда</h2>
+            <span class="tag mono">Kessa</span>
+        </div>
+        <div class="stat-grid">
+            <div class="stat"><span class="k">Спектральный класс</span><span class="v">K3V</span></div>
+            <div class="stat"><span class="k">Масса</span><span class="v">0.80<small>M☉</small></span></div>
+            <div class="stat"><span class="k">Радиус</span><span class="v">0.74<small>R☉</small></span></div>
+            <div class="stat"><span class="k">Светимость</span><span class="v">0.35<small>L☉</small></span></div>
+            <div class="stat"><span class="k">Эфф. температура</span><span class="v">4 900<small>K</small></span>
+            </div>
+            <div class="stat"><span class="k">Возраст</span><span class="v">~7<small>млрд лет</small></span></div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-head">
+            <h2>Устройство системы</h2>
+            <span class="tag mono">лог. шкала, 0.1–15 а.е.</span>
+        </div>
+        <div class="diagram-wrap">
+            <svg viewBox="0 0 880 220" role="img" aria-labelledby="orbitTitle">
+                <title id="orbitTitle">Орбитальная схема системы Кесса, логарифмическая шкала, пять планет и полоса
+                    обитаемой
+                    зоны</title>
+                <!-- axis -->
+                <line x1="40" y1="150" x2="840" y2="150" stroke="var(--line)" stroke-width="1" />
+                <!-- HZ band: inner 29.75% outer 46.9% of 800px plot (x0=40) -->
+                <rect x="277.9" y="70" width="137.2" height="80" fill="var(--ice)" opacity="0.12" />
+                <line x1="277.9" y1="70" x2="277.9" y2="150" stroke="var(--ice)" stroke-width="1" stroke-dasharray="2,3"
+                    opacity="0.5" />
+                <line x1="415.1" y1="70" x2="415.1" y2="150" stroke="var(--ice)" stroke-width="1" stroke-dasharray="2,3"
+                    opacity="0.5" />
+                <text x="346.5" y="62" text-anchor="middle" class="mono" font-size="10" fill="var(--ice)">обитаемая
+                    зона</text>
+
+                <!-- star -->
+                <circle cx="24" cy="150" r="9" fill="var(--star)" />
+                <circle cx="24" cy="150" r="15" fill="var(--star)" opacity="0.18" />
+
+                <!-- tick labels -->
+                <text x="40" y="168" class="mono" font-size="9" fill="var(--ink-faint)">0.1 а.е.</text>
+                <text x="453.9" y="168" text-anchor="middle" class="mono" font-size="9" fill="var(--ink-faint)">1
+                    а.е.</text>
+                <text x="840" y="168" text-anchor="end" class="mono" font-size="9" fill="var(--ink-faint)">15
+                    а.е.</text>
+
+                <!-- planet I : t=8.1% -->
+                <circle cx="104.8" cy="150" r="4" fill="var(--warn)" />
+                <text x="104.8" y="128" text-anchor="middle" class="mono" font-size="10" fill="var(--ink)">b</text>
+                <text x="104.8" y="188" text-anchor="middle" class="mono" font-size="9" fill="var(--ink-faint)">0.15
+                    а.е.</text>
+
+                <!-- planet II (habitable) : t=44.3% -->
+                <circle cx="394.4" cy="150" r="5.5" fill="var(--ok)" />
+                <circle cx="394.4" cy="150" r="10" fill="none" stroke="var(--ok)" stroke-width="1" opacity="0.5" />
+                <text x="394.4" y="120" text-anchor="middle" class="mono" font-size="11" font-weight="600"
+                    fill="var(--ok)">c
+                    —
+                    обитаемая</text>
+                <text x="394.4" y="188" text-anchor="middle" class="mono" font-size="9" fill="var(--ink-faint)">0.92
+                    а.е. ·
+                    360
+                    сут</text>
+
+                <!-- planet III : t=51.2% -->
+                <circle cx="449.6" cy="150" r="6.5" fill="var(--ice)" />
+                <text x="449.6" y="128" text-anchor="middle" class="mono" font-size="10" fill="var(--ink)">d</text>
+                <text x="449.6" y="196" text-anchor="middle" class="mono" font-size="9" fill="var(--ink-faint)">1.3
+                    а.е.</text>
+
+                <!-- planet IV : t=73.6% -->
+                <circle cx="629.0" cy="150" r="9" fill="var(--ink-dim)" />
+                <text x="629.0" y="128" text-anchor="middle" class="mono" font-size="10" fill="var(--ink)">e</text>
+                <text x="629.0" y="188" text-anchor="middle" class="mono" font-size="9" fill="var(--ink-faint)">4
+                    а.е.</text>
+
+                <!-- planet V : t=95.6% -->
+                <circle cx="804.5" cy="150" r="3.5" fill="var(--ink-faint)" />
+                <text x="804.5" y="128" text-anchor="middle" class="mono" font-size="10" fill="var(--ink)">f</text>
+                <text x="804.5" y="188" text-anchor="middle" class="mono" font-size="9" fill="var(--ink-faint)">12
+                    а.е.</text>
+            </svg>
+            <div class="diagram-caption">Размер маркеров намекает на относительный размер планет, но не выдержан в
+                масштабе
+                орбит. Буквы — по обычной экзопланетной конвенции, сама звезда неявно считается "a".</div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-head">
+            <h2>Пять планет</h2>
+            <span class="tag mono">от ближней к дальней</span>
+        </div>
+        <div class="tbl-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Мир</th>
+                        <th class="num">Орбита</th>
+                        <th class="num">Год</th>
+                        <th class="num">Радиус</th>
+                        <th class="num">Масса</th>
+                        <th>Характер</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="name">Kessa b<span class="sub"><span class="pill locked">приливный
+                                    захват</span></span></td>
+                        <td class="num">0.15 а.е.</td>
+                        <td class="num">24 сут</td>
+                        <td class="num">0.55 R⊕</td>
+                        <td class="num">~0.09 M⊕</td>
+                        <td>Выжженная скала, всегда повёрнута одной стороной к звезде; атмосфера давно сдута.</td>
+                    </tr>
+                    <tr>
+                        <td class="name">Kessa c<span class="sub"><span class="pill habitable">обитаемая</span></span>
+                        </td>
+                        <td class="num">0.92 а.е.</td>
+                        <td class="num">360 сут</td>
+                        <td class="num">0.33 R⊕</td>
+                        <td class="num">0.12 M⊕</td>
+                        <td>Плотная, компактная, три резонансные луны. Подробности ниже.</td>
+                    </tr>
+                    <tr>
+                        <td class="name">Kessa d<span class="sub"><span class="pill giant">океанический
+                                    мир</span></span></td>
+                        <td class="num">1.3 а.е.</td>
+                        <td class="num">605 сут</td>
+                        <td class="num">1.6 R⊕</td>
+                        <td class="num">~3.5 M⊕</td>
+                        <td>Глобальный океан под плотной атмосферой; лежит чуть за пределами классической ОЗ, вода
+                            жидкая
+                            благодаря
+                            парниковому давлению — "гицейский" тип мира.</td>
+                    </tr>
+                    <tr>
+                        <td class="name">Kessa e<span class="sub"><span class="pill giant">ледяной
+                                    гигант</span></span></td>
+                        <td class="num">4 а.е.</td>
+                        <td class="num">8.9 лет</td>
+                        <td class="num">4.2 R⊕</td>
+                        <td class="num">~16 M⊕</td>
+                        <td>Холодный газово-ледяной гигант; вероятно, кольца и собственные небольшие спутники.
+                            Добавлена для
+                            полноты
+                            — в исходном описании не была указана.</td>
+                    </tr>
+                    <tr>
+                        <td class="name">Kessa f<span class="sub"><span class="pill frozen">мёрзлая</span></span>
+                        </td>
+                        <td class="num">12 а.е.</td>
+                        <td class="num">46.5 лет</td>
+                        <td class="num">0.35 R⊕</td>
+                        <td class="num">~0.05 M⊕</td>
+                        <td>Далёкое мёрзлое скально-ледяное тело, край системы Кесса.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-head">
+            <h2>Кесса c подробно</h2>
+            <span class="tag mono">обитаемый мир</span>
+        </div>
+        <p class="lede">Радиус — треть земного, но гравитация не втрое слабее: разницу компенсирует необычно
+            плотное,
+            богатое металлами ядро и вещество рядом с ним.</p>
+        <div class="stat-grid">
+            <div class="stat"><span class="k">Радиус</span><span class="v">2 124<small>км</small></span></div>
+            <div class="stat"><span class="k">Масса</span><span class="v">7.17×10²³<small>кг</small></span></div>
+            <div class="stat"><span class="k">Средняя плотность</span><span class="v">17
+                    900<small>кг/м³</small></span>
+            </div>
+            <div class="stat"><span class="k">Поверхностная гравитация</span><span class="v">10.6 м/с²<small>1.08
+                        g</small></span></div>
+            <div class="stat"><span class="k">Вторая космическая</span><span class="v">6.7<small>км/с</small></span>
+            </div>
+            <div class="stat"><span class="k">Наклон оси</span><span class="v">~18°<small>мягкие
+                        сезоны</small></span></div>
+        </div>
+        <div class="note" style="margin-top:16px;">
+            <span class="note-label">Откуда берётся плотность</span>
+            <p>Чтобы получить земную гравитацию при трети земного радиуса, нужна средняя плотность примерно втрое
+                выше
+                земной
+                (~17 000–18 000 кг/м³). Это достижимо на реальных тяжёлых металлах — осмий и иридий её даже
+                превышают, — так
+                что
+                новая физика не требуется, нужен только необычно большой запас тяжёлых металлов в компактном теле.
+                Чистая
+                история происхождения: ранний гигантский удар в духе Меркурия содрал бо́льшую часть мантии, оставив
+                планету с
+                непропорционально большим ядром. (Полностью вымышленный сверхплотный элемент тоже подойдёт, если не
+                хочется
+                привязываться к конкретному катастрофическому событию.)</p>
+            <p>Та же плотность работает и на вторую задачу: всё ещё расплавленное, богатое металлами ядро, которое
+                конвектирует под приливным воздействием трёх лун, поддерживает сильное магнитное поле — оно защищает
+                довольно
+                плотную (~1.4 бар, преимущественно N₂/O₂) атмосферу от звёздного ветра. А лишняя масса атмосферы, в
+                свою
+                очередь, компенсирует то, что Кесса c находится в более холодной, внешней половине обитаемой зоны.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-head">
+            <h2>Три луны</h2>
+            <span class="tag mono">резонанс 1:2:4</span>
+        </div>
+        <p class="lede">По образцу лапласовского резонанса Ио–Европы–Ганимеда, только уменьшенного до размеров,
+            комфортных
+            для собственной гравитации Кесса c: её сфера Хилла — около 732 000 км, а самая дальняя луна занимает
+            лишь 10% от
+            неё.</p>
+        <div class="moon-layout">
+            <div class="ring-wrap">
+                <svg viewBox="0 0 260 260" width="260" height="260" role="img" aria-labelledby="moonTitle">
+                    <title id="moonTitle">Три луны Кесса c на вложенных резонансных орбитах</title>
+                    <circle cx="130" cy="130" r="128" fill="none" stroke="var(--line)" stroke-width="1" />
+                    <circle cx="130" cy="130" r="60" fill="none" stroke="var(--line-soft)" stroke-width="1"
+                        stroke-dasharray="2,3" />
+                    <circle cx="130" cy="130" r="95" fill="none" stroke="var(--line-soft)" stroke-width="1"
+                        stroke-dasharray="2,3" />
+                    <circle cx="130" cy="130" r="128" fill="none" stroke="var(--line-soft)" stroke-width="1"
+                        stroke-dasharray="2,3" />
+                    <circle cx="130" cy="130" r="7" fill="var(--ok)" />
+                    <circle cx="190" cy="130" r="3.5" fill="var(--ice)" />
+                    <text x="190" y="118" text-anchor="middle" class="mono" font-size="10" fill="var(--ink)">I</text>
+                    <circle cx="130" cy="35" r="4.5" fill="var(--ice)" />
+                    <text x="142" y="30" text-anchor="start" class="mono" font-size="10" fill="var(--ink)">II</text>
+                    <circle cx="52" cy="200" r="5.5" fill="var(--ice)" />
+                    <text x="38" y="215" text-anchor="middle" class="mono" font-size="10" fill="var(--ink)">III</text>
+                </svg>
+            </div>
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Луна</th>
+                            <th class="num">Радиус орбиты</th>
+                            <th class="num">Период</th>
+                            <th class="num">Радиус</th>
+                            <th class="num">Вид. размер</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="name">I</td>
+                            <td class="num">30 000 км</td>
+                            <td class="num">1.73 сут</td>
+                            <td class="num">260 км</td>
+                            <td class="num">~1.0°</td>
+                        </tr>
+                        <tr>
+                            <td class="name">II</td>
+                            <td class="num">47 600 км</td>
+                            <td class="num">3.46 сут</td>
+                            <td class="num">415 км</td>
+                            <td class="num">~1.0°</td>
+                        </tr>
+                        <tr>
+                            <td class="name">III</td>
+                            <td class="num">75 600 км</td>
+                            <td class="num">6.93 сут</td>
+                            <td class="num">659 км</td>
+                            <td class="num">~1.1°</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <p class="lede" style="margin-top:14px;">Радиусы подобраны так, чтобы расти вместе с расстоянием — поэтому
+            все три
+            луны выглядят на небе примерно одинаково крупными, вдвое больше видимого диаметра земной Луны, хотя
+            физически
+            это
+            очень разные тела: от масштаба Энцелада до масштаба Реи. Резонанс держит их взаимное притяжение
+            периодичным, а
+            не
+            хаотичным, и именно это постоянное "разминание" греет ядро Кесса c.</p>
+    </section>
+
+    <footer>
+        <span>Система Кесса · рабочее досье · все цифры — оценки первого порядка</span>
+        <span>Свободно меняйте: названия, наклон оси, порядок лун, кольца у внешнего гиганта</span>
+    </footer>
+
+</body>
+
+</html>
